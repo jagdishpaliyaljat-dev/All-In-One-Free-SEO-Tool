@@ -56,7 +56,9 @@ const nextConfig: NextConfig = {
    * packaging script copies by allowlist, and these two have to disagree
    * before anything private can leave the folder.
    */
-  outputFileTracingRoot: path.join(__dirname),
+  outputFileTracingRoot: path.join(
+    typeof __dirname !== "undefined" ? __dirname : process.cwd(),
+  ),
   outputFileTracingExcludes: {
     /**
      * ROOT-ANCHORED ONLY. Never `**` + a directory name.
